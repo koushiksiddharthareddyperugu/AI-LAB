@@ -1,0 +1,95 @@
+USN: 1WA24CS206
+
+=== STEP 1: Knowledge Base / Given Premises ===
+a. For all x: food(x) -> likes(John, x)
+b. food(Apple) AND food(Vegetables)
+c. For all x, y: eats(x, y) AND NOT killed(x) -> food(y)
+d. eats(Anil, Peanuts) AND alive(Anil)
+e. For all x: eats(Anil, x) -> eats(Harry, x)
+f. For all x: NOT killed(x) -> alive(x)
+g. For all x: alive(x) -> NOT killed(x)
+h. likes(John, Peanuts)
+
+=== STEP 2: After Removing Implications ===
+a. NOT food(x) OR likes(John, x)
+b1. food(Apple)
+b2. food(Vegetables)
+c. NOT eats(x, y) OR killed(x) OR food(y)
+d1. eats(Anil, Peanuts)
+d2. alive(Anil)
+e. NOT eats(Anil, x) OR eats(Harry, x)
+f. killed(x) OR alive(x)
+g. NOT alive(x) OR NOT killed(x)
+
+=== STEP 3: Standardized Variables ===
+a. NOT food(x) OR likes(John, x)
+b1. food(Apple)
+b2. food(Vegetables)
+c. NOT eats(y, z) OR killed(y) OR food(z)
+d1. eats(Anil, Peanuts)
+d2. alive(Anil)
+e. NOT eats(Anil, w) OR eats(Harry, w)
+f. killed(g) OR alive(g)
+g. NOT alive(k) OR NOT killed(k)
+
+=== STEP 4: After Dropping Universal Quantifiers ===
+a. NOT food(x) OR likes(John, x)
+b1. food(Apple)
+b2. food(Vegetables)
+c. NOT eats(y, z) OR killed(y) OR food(z)
+d1. eats(Anil, Peanuts)
+d2. alive(Anil)
+e. NOT eats(Anil, w) OR eats(Harry, w)
+f. killed(g) OR alive(g)
+g. NOT alive(k) OR NOT killed(k)
+
+=== STEP 5: Negation of Query ===
+Original Query: likes(John, Peanuts)
+Negated Query: NOT likes(John, Peanuts)
+
+=== STEP 6: Resolution Steps ===
+
+Clause 1:
+NOT food(x) OR likes(John, x)
+
+Clause 2:
+food(Peanuts)
+
+Substitution: x = Peanuts
+Resolvent 1: likes(John, Peanuts)
+
+Clause 3:
+NOT eats(y, z) OR killed(y) OR food(z)
+
+Clause 4:
+eats(Anil, Peanuts)
+
+Substitution: y = Anil, z = Peanuts
+Resolvent 2: killed(Anil) OR food(Peanuts)
+
+Clause 5:
+NOT alive(k) OR NOT killed(k)
+
+Clause 6:
+alive(Anil)
+
+Substitution: k = Anil
+Resolvent 3: NOT killed(Anil)
+
+Resolving:
+killed(Anil) OR food(Peanuts)
+NOT killed(Anil)
+Resolvent 4: food(Peanuts)
+
+Resolving:
+likes(John, Peanuts)
+NOT likes(John, Peanuts)
+Resolvent 5: EMPTY CLAUSE (NIL)
+
+=== FINAL RESULT ===
+Empty Clause (NIL) obtained.
+Contradiction found.
+Therefore, the query is PROVED.
+
+Query: likes(John, Peanuts)
+Result: TRUE (PROVED BY RESOLUTION)
